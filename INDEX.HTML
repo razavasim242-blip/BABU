@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Love Day - A loves G</title>
+    <style>
+        @import url('https://googleapis.com');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef0 0%, #fbe3e5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(138, 24, 26, 0.15);
+            font-size: 20px;
+            animation: float Up 6s linear infinite;
+            bottom: -50px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            background-color: #fffaf6;
+            max-width: 800px;
+            width: 100%;
+            border-radius: 25px;
+            box-shadow: 0 20px 45px rgba(186, 45, 50, 0.18);
+            padding: 40px;
+            border: 2px solid #dfb76c;
+            position: relative;
+            box-sizing: border-box;
+            z-index: 1;
+        }
+
+        .date-tag {
+            text-align: center;
+            color: #b38642;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .main-heading {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #8a181a;
+            text-align: center;
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .header-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: #8a181a;
+            text-align: center;
+            margin: -10px 0 10px 0;
+            font-weight: normal;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #b38642;
+            font-style: italic;
+            margin-bottom: 40px;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .point-section {
+            display: flex;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+
+        .number-badge {
+            background-color: #8a181a;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: bold;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(138, 24, 26, 0.3);
+        }
+
+        .point-content {
+            flex-grow: 1;
+        }
+
+        .point-title {
+            font-weight: 600;
+            color: #8a181a;
+            margin: 0 0 5px 0;
+            font-size: 1.1rem;
+        }
+
+        .point-text {
+            font-size: 1.05rem;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .box-container {
+            border: 1px dashed #dfb76c;
+            border-radius: 12px;
+            padding: 20px;
+            background-color: #fffdfb;
+        }
+
+        .right-box {
+            border: 1px dashed #dfb76c;
+            border-radius: 12px;
+            padding: 20px;
+            background-color: #fffdfb;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .right-box h4 {
+            color: #8a181a;
+            margin: 0 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .right-box p {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: #b38642;
+            margin: 0;
+        }
+
+        .box-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            font-size: 0.98rem;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .box-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .heart-icon {
+            color: #8a181a;
+            margin-right: 12px;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .footer-tag {
+            background-color: #8a181a;
+            color: #dfb76c;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            margin-top: 35px;
+        }
+
+        /* Interactive Buttons Style */
+        .action-container {
+            text-align: center;
+            margin-top: 40px;
+            position: relative;
+            height: 60px;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            position: absolute;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-yes {
+            background-color: #8a181a;
+            color: white;
+            left: 35%;
+            transform: translateX(-50%);
+        }
+
+        .btn-yes:hover {
+            background-color: #a12022;
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        .btn-no {
+            background-color: #eee;
+            color: #555;
+            left: 65%;
+            transform: translateX(-50%);
+        }
+
+        /* Success Overlay */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 254, 246, 0.98);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .success-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .success-overlay h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: #8a181a;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .success-overlay p {
+            font-size: 1.3rem;
+            color: #b38642;
+            text-align: center;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .grid-container { grid-template-columns: 1fr; }
+            .card { padding: 25px; }
+            .header-title { font-size: 3.8rem; }
+            .main-heading { font-size: 2.2rem; }
+            .btn-yes { left: 25%; }
+            .btn-no { left: 75%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="heartBg"></div>
+
+    <div class="card">
+        <div class="date-tag">✦ 29 August ✦</div>
+        <h2 class="main-heading">Happy Love Day</h2>
+        <h1 class="header-title">A loves G</h1>
+        
+        <div class="subtitle">
+            Think with your heart,<br>
+            Choose with your own will.
+        </div>
+
+        <!-- Point 1 -->
+        <div class="point-section">
+            <div class="number-badge">1</div>
+            <div class="point-content">
+                <h3 class="point-title">Sorry... ❤</h3>
+                <p class="point-text">
+                    Sorry, jo galti mujhse hui, uske liye maaf kar do.<br>
+                    Agar maine tumhe kisi bhi tarah ki takleef di ho, toh dil se maafi chahta hoon.
+                </p>
+            </div>
+        </div>
+
+        <!-- Point 2 -->
+        <div class="point-section">
+            <div class="number-badge">2</div>
+            <div class="point-content">
+                <h3 class="point-title">Past ke baare mein... ❤</h3>
+                <p class="point-text">
+                    Kya tumhare life me mujhse pehle koi tha?<br>
+                    Agar hai ya kabhi tha, toh please mujhe sach bata do.<br>
+                    Agar tum abhi bhi uske saath comfortable ho, toh main chup-chaap, bina kisi hungame ke, tumhari life se exit kar jaunga.
+                </p>
+            </div>
+        </div>
+
+        <!-- Point 3 -->
+        <div class="point-section">
+            <div class="number-badge">3</div>
+            <div class="point-content">
+                <h3 class="point-title">Hamare future ke baare mein... ❤</h3>
+                <p class="point-text">
+                    Kya tum mere saath comfortable ho?<br>
+                    Kya tum mere saath rehna chahti ho?<br>
+                    Kya tum is janam me mere saath apna time spend karna chahti ho?<br>
+                    Kya tum mujhe apna life partner banane ke liye ready ho?
+                </p>
+            </div>
+        </div>
+
+        <!-- Bottom Grid Section -->
+        <div class="grid-container">
+            <div class="box-container">
+                <div class="box-item">
+                    <span class="heart-icon">❤</span>
